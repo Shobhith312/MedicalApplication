@@ -11,7 +11,27 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityNotFoundException;
 import java.util.List;
 
-
+@Service
 public class EquipmentService {
-    
+    @Autowired
+    EquipmentRepository equipmentRepository;
+    @Autowired
+    HospitalRepository hospitalRepository;
+
+    public Equipment createEquipment(Equipment equipment){
+
+    //  Equipment newEquipment = equipmentRepository.save(equipment);
+     Hospital hsptl = hospitalRepository.findById(equipment.getHospital().getId()).get();
+     List<Equipment> ls = hsptl.getEquipmentList();
+     ls.add(equipment);
+     hsptl.setEquipmentList(ls);
+     equipment.setHospital(hsptl);
+     hospitalRepository.save(hsptl);
+     return equipmentRepository.save(equipment);
+
+    }
+
+    public List<Equipment> getAllEquipment(){
+        return equipmentRepository.findAll();
+    }
 }
